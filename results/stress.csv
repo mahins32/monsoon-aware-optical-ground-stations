@@ -1,0 +1,73 @@
+test,case,season,one,two
+base,network,year,0.88188,0.94078
+base,network,monsoon,0.78154,0.88173
+base,one station,year,0.65054,0.80604
+base,one station,monsoon,0.39037,0.62231
+cost of a move,0 min,year,0.89485,0.94363
+cost of a move,0 min,monsoon,0.79941,0.88702
+cost of a move,1 min,year,0.88763,0.94212
+cost of a move,1 min,monsoon,0.79053,0.88492
+cost of a move,5 min,year,0.86843,0.93690
+cost of a move,5 min,monsoon,0.75937,0.87384
+cost of a move,10 min,year,0.85088,0.93111
+cost of a move,10 min,monsoon,0.72936,0.86171
+"image age, no live state",40 min,year,0.87725,0.93895
+"image age, no live state",40 min,monsoon,0.77160,0.87779
+"image age, no live state",60 min,year,0.86064,0.93220
+"image age, no live state",60 min,monsoon,0.74070,0.86371
+"image age, no live state",80 min,year,0.84539,0.92535
+"image age, no live state",80 min,monsoon,0.71368,0.84984
+"image age, no live state",100 min,year,0.83264,0.92023
+"image age, no live state",100 min,monsoon,0.69259,0.83953
+images missing,20%,year,0.87668,0.93855
+images missing,20%,monsoon,0.77154,0.87556
+images missing,50%,year,0.86386,0.92959
+images missing,50%,monsoon,0.75232,0.86151
+station lost,Gazipur,year,0.87529,0.93420
+station lost,Gazipur,monsoon,0.76776,0.86683
+station lost,Betbunia,year,0.87422,0.93420
+station lost,Betbunia,monsoon,0.76869,0.86969
+station lost,Cox's Bazar,year,0.87452,0.93378
+station lost,Cox's Bazar,monsoon,0.77137,0.87127
+station lost,Kuakata,year,0.87574,0.93577
+station lost,Kuakata,monsoon,0.77265,0.87387
+station lost,Jashore,year,0.87541,0.93434
+station lost,Jashore,monsoon,0.76638,0.86735
+station lost,Rajshahi,year,0.87560,0.93359
+station lost,Rajshahi,monsoon,0.76746,0.86631
+station lost,Rangpur,year,0.86726,0.92625
+station lost,Rangpur,monsoon,0.75299,0.85122
+station lost,Sylhet,year,0.87143,0.93347
+station lost,Sylhet,monsoon,0.75989,0.86510
+other truth,0.5 dB for ice cloud,year,0.66785,0.73897
+other truth,0.5 dB for ice cloud,monsoon,0.29836,0.41184
+"other truth, one station",0.5 dB for ice cloud,year,0.47628,0.64567
+"other truth, one station",0.5 dB for ice cloud,monsoon,0.11544,0.28221
+other truth,3 dB for ice cloud,year,0.82212,0.88876
+other truth,3 dB for ice cloud,monsoon,0.64214,0.75408
+"other truth, one station",3 dB for ice cloud,year,0.59939,0.74706
+"other truth, one station",3 dB for ice cloud,monsoon,0.29689,0.49266
+other truth,10 dB for ice cloud,year,0.90659,0.96414
+other truth,10 dB for ice cloud,monsoon,0.84113,0.93662
+"other truth, one station",10 dB for ice cloud,year,0.70576,0.85656
+"other truth, one station",10 dB for ice cloud,monsoon,0.50217,0.74093
+other truth,thin clouds (1 km),year,0.88771,0.94537
+other truth,thin clouds (1 km),monsoon,0.79169,0.89068
+"other truth, one station",thin clouds (1 km),year,0.65746,0.81724
+"other truth, one station",thin clouds (1 km),monsoon,0.39812,0.64075
+other truth,deep clouds (4 km),year,0.87121,0.93268
+other truth,deep clouds (4 km),monsoon,0.75944,0.86462
+"other truth, one station",deep clouds (4 km),year,0.63891,0.79133
+"other truth, one station",deep clouds (4 km),monsoon,0.37158,0.59554
+other truth,ice above 6 km,year,0.89318,0.94839
+other truth,ice above 6 km,monsoon,0.80543,0.89755
+"other truth, one station",ice above 6 km,year,0.66791,0.81811
+"other truth, one station",ice above 6 km,monsoon,0.40658,0.64698
+other truth,ice above 10 km,year,0.86375,0.92589
+other truth,ice above 10 km,monsoon,0.74788,0.85366
+"other truth, one station",ice above 10 km,year,0.61794,0.78168
+"other truth, one station",ice above 10 km,monsoon,0.35596,0.58426
+other truth,own pixel only,year,0.88076,0.94448
+other truth,own pixel only,monsoon,0.76555,0.88410
+"other truth, one station",own pixel only,year,0.65600,0.82345
+"other truth, one station",own pixel only,monsoon,0.38485,0.64439

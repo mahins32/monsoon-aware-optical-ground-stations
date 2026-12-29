@@ -1,0 +1,290 @@
+[
+{
+"method": "Last image",
+"minutes": 40,
+"brier": 0.1391475945711136,
+"logloss": 0.44239288568496704
+},
+{
+"method": "Last image",
+"minutes": 60,
+"brier": 0.15124045312404633,
+"logloss": 0.47094807028770447
+},
+{
+"method": "Last image",
+"minutes": 80,
+"brier": 0.15954549610614777,
+"logloss": 0.4900343418121338
+},
+{
+"method": "Last image",
+"minutes": 100,
+"brier": 0.1658823937177658,
+"logloss": 0.504780650138855
+},
+{
+"method": "Last image",
+"minutes": 120,
+"brier": 0.17070232331752777,
+"logloss": 0.5156615376472473
+},
+{
+"method": "Last image",
+"minutes": 140,
+"brier": 0.17385874688625336,
+"logloss": 0.5229722857475281
+},
+{
+"method": "Last image",
+"minutes": 160,
+"brier": 0.17680847644805908,
+"logloss": 0.5295453667640686
+},
+{
+"method": "Last image",
+"minutes": 180,
+"brier": 0.17904508113861084,
+"logloss": 0.5347023010253906
+},
+{
+"method": "Moving clouds",
+"minutes": 40,
+"brier": 0.10936225950717926,
+"logloss": 0.3477308750152588
+},
+{
+"method": "Moving clouds",
+"minutes": 60,
+"brier": 0.11986202746629715,
+"logloss": 0.3770001232624054
+},
+{
+"method": "Moving clouds",
+"minutes": 80,
+"brier": 0.1275443434715271,
+"logloss": 0.39800477027893066
+},
+{
+"method": "Moving clouds",
+"minutes": 100,
+"brier": 0.1336672455072403,
+"logloss": 0.4148253798484802
+},
+{
+"method": "Moving clouds",
+"minutes": 120,
+"brier": 0.13844694197177887,
+"logloss": 0.42760762572288513
+},
+{
+"method": "Moving clouds",
+"minutes": 140,
+"brier": 0.14250987768173218,
+"logloss": 0.4387190639972687
+},
+{
+"method": "Moving clouds",
+"minutes": 160,
+"brier": 0.14609642326831818,
+"logloss": 0.4480580985546112
+},
+{
+"method": "Moving clouds",
+"minutes": 180,
+"brier": 0.14938929677009583,
+"logloss": 0.45680248737335205
+},
+{
+"method": "Weather model",
+"minutes": 40,
+"brier": 0.187050461769104,
+"logloss": 0.5512078404426575
+},
+{
+"method": "Weather model",
+"minutes": 60,
+"brier": 0.18716073036193848,
+"logloss": 0.551594078540802
+},
+{
+"method": "Weather model",
+"minutes": 80,
+"brier": 0.1868785172700882,
+"logloss": 0.550731897354126
+},
+{
+"method": "Weather model",
+"minutes": 100,
+"brier": 0.18692593276500702,
+"logloss": 0.5509825348854065
+},
+{
+"method": "Weather model",
+"minutes": 120,
+"brier": 0.1873219907283783,
+"logloss": 0.5518473386764526
+},
+{
+"method": "Weather model",
+"minutes": 140,
+"brier": 0.18704909086227417,
+"logloss": 0.5512915253639221
+},
+{
+"method": "Weather model",
+"minutes": 160,
+"brier": 0.18697836995124817,
+"logloss": 0.5509849786758423
+},
+{
+"method": "Weather model",
+"minutes": 180,
+"brier": 0.18738114833831787,
+"logloss": 0.5521242022514343
+},
+{
+"method": "Boosted trees",
+"minutes": 40,
+"brier": 0.10262037813663483,
+"logloss": 0.3214769959449768
+},
+{
+"method": "Boosted trees",
+"minutes": 60,
+"brier": 0.11313848942518234,
+"logloss": 0.3512119948863983
+},
+{
+"method": "Boosted trees",
+"minutes": 80,
+"brier": 0.12064079195261002,
+"logloss": 0.3721887767314911
+},
+{
+"method": "Boosted trees",
+"minutes": 100,
+"brier": 0.1269686073064804,
+"logloss": 0.3897656500339508
+},
+{
+"method": "Boosted trees",
+"minutes": 120,
+"brier": 0.1314065009355545,
+"logloss": 0.4019746780395508
+},
+{
+"method": "Boosted trees",
+"minutes": 140,
+"brier": 0.13568910956382751,
+"logloss": 0.41376134753227234
+},
+{
+"method": "Boosted trees",
+"minutes": 160,
+"brier": 0.13893888890743256,
+"logloss": 0.42243942618370056
+},
+{
+"method": "Boosted trees",
+"minutes": 180,
+"brier": 0.1426972597837448,
+"logloss": 0.43252381682395935
+},
+{
+"method": "single",
+"minutes": 40,
+"brier": 0.09931749105453491,
+"logloss": 0.3112441599369049
+},
+{
+"method": "single",
+"minutes": 60,
+"brier": 0.10866156965494156,
+"logloss": 0.33788466453552246
+},
+{
+"method": "single",
+"minutes": 80,
+"brier": 0.11592705547809601,
+"logloss": 0.3582429587841034
+},
+{
+"method": "single",
+"minutes": 100,
+"brier": 0.12168561667203903,
+"logloss": 0.37423214316368103
+},
+{
+"method": "single",
+"minutes": 120,
+"brier": 0.1261678785085678,
+"logloss": 0.386685311794281
+},
+{
+"method": "single",
+"minutes": 140,
+"brier": 0.1301027238368988,
+"logloss": 0.3977126479148865
+},
+{
+"method": "single",
+"minutes": 160,
+"brier": 0.1334625482559204,
+"logloss": 0.4069634675979614
+},
+{
+"method": "single",
+"minutes": 180,
+"brier": 0.13688217103481293,
+"logloss": 0.4164649248123169
+},
+{
+"method": "joint",
+"minutes": 40,
+"brier": 0.09957301616668701,
+"logloss": 0.3118843138217926
+},
+{
+"method": "joint",
+"minutes": 60,
+"brier": 0.1086823046207428,
+"logloss": 0.33793947100639343
+},
+{
+"method": "joint",
+"minutes": 80,
+"brier": 0.11592753976583481,
+"logloss": 0.35803964734077454
+},
+{
+"method": "joint",
+"minutes": 100,
+"brier": 0.12168829888105392,
+"logloss": 0.374109148979187
+},
+{
+"method": "joint",
+"minutes": 120,
+"brier": 0.12609988451004028,
+"logloss": 0.3863396644592285
+},
+{
+"method": "joint",
+"minutes": 140,
+"brier": 0.12996990978717804,
+"logloss": 0.39713793992996216
+},
+{
+"method": "joint",
+"minutes": 160,
+"brier": 0.13332152366638184,
+"logloss": 0.4064216613769531
+},
+{
+"method": "joint",
+"minutes": 180,
+"brier": 0.13676179945468903,
+"logloss": 0.41593411564826965
+}
+]

@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+torch
+matplotlib
+scikit-learn
+lightgbm
+h5py
+requests
+eccodes
+pytest

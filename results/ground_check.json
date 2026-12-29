@@ -1,0 +1,37 @@
+{
+ "all stations": {
+  "reports": 4991,
+  "cloud_seen_by_observers": 0.8207523542376277,
+  "low_cloud_seen_by_observers": 0.3501302344219595,
+  "cloud_seen_by_satellite": 0.9087954301381033,
+  "path_free": 0.3610498905181885
+ },
+ "fixed station": {
+  "reports": 600,
+  "cloud_seen_by_observers": 0.8470833333333333,
+  "low_cloud_seen_by_observers": 0.3333333333333333,
+  "cloud_seen_by_satellite": 0.9773514851485148,
+  "path_free": 0.35333335399627686
+ },
+ "chosen station": {
+  "reports": 607,
+  "cloud_seen_by_observers": 0.7125205930807249,
+  "low_cloud_seen_by_observers": 0.33134266886326197,
+  "cloud_seen_by_satellite": 0.8211316975383308,
+  "path_free": 0.7808896154165268
+ },
+ "path free": {
+  "reports": 1802,
+  "cloud_seen_by_observers": 0.7194783573806881,
+  "low_cloud_seen_by_observers": 0.33178412874583796,
+  "cloud_seen_by_satellite": 0.8221045698951023,
+  "path_free": 1.0
+ },
+ "path blocked": {
+  "reports": 3189,
+  "cloud_seen_by_observers": 0.8779789902790843,
+  "low_cloud_seen_by_observers": 0.3604970210097209,
+  "cloud_seen_by_satellite": 0.9577816108084974,
+  "path_free": 0.0
+ }
+}

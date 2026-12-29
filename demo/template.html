@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laser link under monsoon cloud</title>
+<style>
+:root{--ink:#16202b;--mut:#5a6775;--line:#d9dfe6;--bg:#f6f8fa;--card:#fff;--ok:#1b8a6b;--bad:#c23030;--laser:#d9601a;--blue:#2f6db3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:20px 16px 28px}h1{font-size:22px;margin:0 0 4px}p{margin:0 0 14px;color:var(--mut);max-width:78ch}
+.grid{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+canvas{display:block;width:100%;height:auto}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+button,select{font:inherit;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}button.main{background:var(--ink);color:#fff;border-color:var(--ink);min-width:84px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--laser)}time{font-variant-numeric:tabular-nums;font-weight:600;min-width:170px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-weight:600;text-align:left;color:var(--mut);font-size:13px}td,th{padding:5px 6px;border-bottom:1px solid var(--line)}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+.key{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:8px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+h2{font-size:15px;margin:0 0 8px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>A laser link that moves between eight stations</h1>
+<p>Replay of real cloud over Bangladesh, seen by the weather satellite Himawari-9. Every 20 minutes the planner picks a station for the next interval. The newest image it may use is 40 minutes old, as in real operation.</p>
+<div class="bar"><button class="main" id="play">Play</button><select id="day" aria-label="Day"></select><select id="mode" aria-label="Number of links"><option value="one">One link</option><option value="two">Two links</option></select>
+<input type="range" id="t" min="0" value="0" aria-label="Time"><time id="clock"></time></div>
+<div class="grid"><div class="card"><canvas id="map" width="880" height="940"></canvas>
+<div class="key"><span><i style="background:#8fa3b8"></i>path blocked by cloud</span><span><i style="background:var(--ok)"></i>free station</span><span><i style="background:var(--bad)"></i>blocked station</span><span><i style="background:var(--laser)"></i>laser link</span></div></div>
+<div><div class="card" style="margin-bottom:16px"><h2>Sky over the stations and the chosen link</h2><canvas id="strip" width="1240" height="560"></canvas>
+<div class="key"><span><i style="background:#d5ece4"></i>free</span><span><i style="background:#c9d1da"></i>blocked</span><span><i style="background:var(--laser)"></i>link in use</span></div></div>
+<div class="card"><h2>Minutes of service since midnight</h2><table><thead><tr><th>Method</th><th>Served</th><th>Of the time</th><th>Moves</th></tr></thead><tbody id="tab"></tbody></table></div></div></div>
+</main><script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),map=$('map').getContext('2d'),st=$('strip').getContext('2d');let d=0,t=0,run=null;
+const img=D.days.map(x=>{const i=new Image();i.src=x.sprite;i.onload=draw;return i});
+D.days.forEach((x,i)=>$('day').add(new Option(x.label,i)));
+const W=880,H=940,mx=q=>(q-D.box[0])/(D.box[1]-D.box[0])*W,my=q=>(D.box[3]-q)/(D.box[3]-D.box[2])*H;
+const links=(x,m,t)=>m=='two'?D.pairs[x.two[t]]:[x[m][t]];
+function served(x,name,m,T){let s=0,n=0;const v=x.service[name+'_'+m];for(let i=0;i<=T;i++)if(v[i]!==null){s+=v[i];n++}return[s*20,n*20]}
+function moves(x,name,m,T){return x.moves[name+'_'+m].slice(0,T+1).reduce((a,b)=>a+b,0)}
+function draw(){const x=D.days[d],m=$('mode').value,n=x.one.length;$('t').max=n-1;$('t').value=t;$('clock').textContent=x.date+', '+x.time[t];
+map.fillStyle='#eef3f7';map.fillRect(0,0,W,H);map.lineJoin='round';map.beginPath();for(const r of D.border){r.forEach((p,i)=>i?map.lineTo(mx(p[0]),my(p[1])):map.moveTo(mx(p[0]),my(p[1])));map.closePath()}map.fillStyle='#fff';map.fill();
+if(img[d].complete&&img[d].naturalWidth){const c=x.cols,w=D.w,h=D.h;map.imageSmoothingEnabled=true;map.drawImage(img[d],(t%c)*w,Math.floor(t/c)*h,w,h,0,0,W,H)}
+map.lineWidth=2.4;map.strokeStyle='#33465a';map.stroke();
+const on=links(x,m,t),sx=W-60,sy=54;for(const s of on){const S=D.stations[s],a=mx(S[2]),b=my(S[1]),up=x.blocked[t][s]===0;map.setLineDash(up?[]:[10,9]);for(const[w,c]of up?[[16,'rgba(217,96,26,.16)'],[8,'rgba(217,96,26,.3)'],[3.4,'#d9601a']]:[[3,'#c23030']]){map.beginPath();map.lineWidth=w;map.strokeStyle=c;map.moveTo(a,b);map.lineTo(sx-18,sy+12);map.stroke()}map.setLineDash([])}
+map.fillStyle='#33465a';map.fillRect(sx-15,sy-11,30,22);map.fillStyle='#2f6db3';map.fillRect(sx-50,sy-8,30,16);map.fillRect(sx+20,sy-8,30,16);
+D.stations.forEach((S,s)=>{const a=mx(S[2]),b=my(S[1]),q=x.blocked[t][s],u=on.includes(s);map.beginPath();map.arc(a,b,u?15:10,0,7);map.fillStyle=q===null?'#999':q?'#c23030':'#1b8a6b';map.fill();map.lineWidth=u?5:3;map.strokeStyle=u?'#d9601a':'#fff';map.stroke();
+map.font=(u?'700 ':'600 ')+'23px system-ui,sans-serif';map.lineWidth=6;map.strokeStyle='rgba(255,255,255,.92)';const l=S[3];map.textAlign=l<0?'right':'left';map.strokeText(S[0],a+22*l,b+8);map.fillStyle='#16202b';map.fillText(S[0],a+22*l,b+8)});
+const L=190,R=1230,rh=58,cw=(R-L)/n;st.clearRect(0,0,1240,560);st.font='23px system-ui,sans-serif';st.textAlign='left';D.stations.forEach((S,s)=>{const y=8+s*rh;st.fillStyle='#16202b';st.fillText(S[0],0,y+33);for(let i=0;i<n;i++){const q=x.blocked[i][s];st.globalAlpha=i<=t?1:.35;st.fillStyle=q===null?'#fff':q?'#c9d1da':'#d5ece4';st.fillRect(L+i*cw,y,cw-1,rh-8);if(i<=t&&links(x,m,i).includes(s)){st.fillStyle='#d9601a';st.fillRect(L+i*cw,y+18,cw-1,14)}}st.globalAlpha=1});
+st.strokeStyle='#16202b';st.lineWidth=2;st.beginPath();st.moveTo(L+(t+1)*cw,2);st.lineTo(L+(t+1)*cw,8+8*rh);st.stroke();st.fillStyle='#5a6775';st.textAlign='center';for(let h=0;h<=24;h+=4)st.fillText((h<10?'0':'')+h+':00',Math.min(Math.max(L+h*3*cw,L+30),R-34),8+8*rh+30);
+$('tab').innerHTML=D.methods.map(([k,l])=>{const[a,b]=served(x,k,m,t);return`<tr><td>${l}</td><td>${Math.round(a)} min</td><td>${b?Math.round(100*a/b):0}%</td><td>${moves(x,k,m,t)}</td></tr>`}).join('')}
+function stop(){clearInterval(run);run=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(run)return stop();if(t>=D.days[d].one.length-1)t=0;$('play').textContent='Pause';run=setInterval(()=>{if(t<D.days[d].one.length-1){t++;draw()}else stop()},260)};
+$('day').onchange=e=>{d=+e.target.value;t=0;stop();draw()};$('mode').onchange=draw;$('t').oninput=e=>{t=+e.target.value;draw()};
+window.show=(a,b,c)=>{d=a;$('day').value=a;$('mode').value=b;t=c;draw()};draw();
+</script></body></html>

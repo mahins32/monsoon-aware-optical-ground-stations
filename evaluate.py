@@ -2,7 +2,7 @@
 import argparse, json, os, pickle, time
 import numpy as np, torch
 from monsoonlink import baselines as B, data as D, policy as P
-from monsoonlink.network import SkyNet, both_blocked
+from monsoonlink.network import SkyNet
 from train import Table
 
 COST = 0.1            # a move costs 2 of the 20 minutes

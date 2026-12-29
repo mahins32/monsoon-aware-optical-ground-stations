@@ -1,8 +1,7 @@
 """Check the satellite clouds against people on the ground: hourly to 3-hourly reports of Bangladeshi weather stations."""
-import argparse, glob, json, os
-from datetime import datetime
+import argparse, glob, os
 import numpy as np, pandas as pd
-from monsoonlink import clouds as C, geometry as G
+from monsoonlink import clouds as C
 from monsoonlink.data import START, STEP
 
 

@@ -1,5 +1,5 @@
 """Tables from the saved runs. Uncertainty: whole weeks are drawn with replacement, because weather stays for days."""
-import argparse, json, os
+import argparse, json
 import numpy as np, pandas as pd
 from monsoonlink import data as D
 
